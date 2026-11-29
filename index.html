@@ -3,99 +3,777 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hudební Institut — Škola zpěvu, klavíru, kytary, baskytary a bicích | Olomouc</title>
-  <meta name="description" content="Hudební Institut v Olomouci. Kurzy moderního zpěvu, hry na klavír, kytaru, baskytaru a bicí nástroje. Workshopy, koncerty žáků. Sokolská 551/48, Olomouc.">
-  <link rel="stylesheet" href="style.css">
+  <title>Hudební Institut — škola zpěvu, klavíru, kytary, baskytary a bicích nástrojů | Olomouc</title>
+  <meta name="description" content="Hudební Institut v Olomouci (Sokolská 551/48, vedle Jazz Tibet Clubu). Individuální kurzy moderního zpěvu, hry na klavír, jazzové klavírní improvizace, kytaru, baskytaru, bicí nástroje a kompozice/aranže. IČO 22767576, info@hudebniinstitut.cz.">
+  <meta name="theme-color" content="#17130f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b3261e'/%3E%3Cpath d='M27 45V21l17-4v22' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='45' r='5.5' fill='%23fff'/%3E%3Ccircle cx='39' cy='41' r='5.5' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --bg-alt: #f1ede4;
+      --surface: #ffffff;
+      --ink: #211d19;
+      --muted: #5d574e;
+      --accent: #b3261e;
+      --accent-dark: #8c1b15;
+      --accent-soft: #fae9e7;
+      --on-dark: #f7f2ea;
+      --on-dark-muted: #cfc7ba;
+      --line: #e6e1d6;
+      --radius: 1rem;
+      --shadow: 0 14px 34px rgba(33, 29, 25, 0.10);
+      --maxw: 72rem;
+      --header-h: 4.25rem;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 1rem);
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 1.0625rem;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+      color: var(--accent-dark);
+    }
+
+    a:focus-visible,
+    .nav-toggle:focus-visible + .nav-toggle-label {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -4rem;
+      left: 1rem;
+      z-index: 100;
+      background: var(--ink);
+      color: #fff;
+      padding: 0.6rem 1.1rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus-visible {
+      top: 0.75rem;
+      color: #fff;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 2rem);
+    }
+
+    h1, h2, h3 {
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: var(--header-h);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand svg {
+      flex: none;
+    }
+
+    .brand strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .nav-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .nav-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      padding: 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 0.6rem;
+      background: var(--surface);
+    }
+
+    .hamburger {
+      display: grid;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-toggle:checked + .nav-toggle-label .hamburger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-toggle:checked + .nav-toggle-label .hamburger span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle:checked + .nav-toggle-label .hamburger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .main-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-toggle:checked ~ .main-nav {
+      display: block;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      padding: 0.5rem 0;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 0.9rem clamp(1.25rem, 4vw, 2rem);
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-list a:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    @media (min-width: 48em) {
+      .nav-toggle,
+      .nav-toggle-label {
+        display: none;
+      }
+
+      .main-nav {
+        display: block;
+        position: static;
+        background: transparent;
+        border-bottom: 0;
+        box-shadow: none;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0;
+      }
+
+      .nav-list a {
+        padding: 0.5rem 0.85rem;
+        border-radius: 0.5rem;
+        color: var(--muted);
+      }
+
+      .nav-list a:hover {
+        background: var(--bg-alt);
+        color: var(--ink);
+      }
+    }
+
+    .hero {
+      background:
+        radial-gradient(60rem 30rem at 85% -10%, rgba(179, 38, 30, 0.35), transparent 60%),
+        linear-gradient(155deg, #262019 0%, #17130f 70%);
+      color: var(--on-dark);
+    }
+
+    .hero-inner {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+      padding-block: clamp(3.5rem, 9vw, 6.5rem);
+    }
+
+    @media (min-width: 56em) {
+      .hero-inner {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 4rem;
+      }
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ff8a75;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 1.7rem + 4.5vw, 4rem);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+      color: var(--on-dark-muted);
+      max-width: 34rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-solid {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-solid:hover {
+      background: #d13325;
+      color: #fff;
+    }
+
+    .hero .btn-outline {
+      border-color: rgba(247, 242, 234, 0.45);
+      color: var(--on-dark);
+    }
+
+    .hero .btn-outline:hover {
+      border-color: var(--on-dark);
+      color: #fff;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid rgba(247, 242, 234, 0.15);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-figure figcaption {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--on-dark-muted);
+    }
+
+    .section {
+      padding-block: clamp(3.5rem, 9vw, 6rem);
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+    }
+
+    .section-lead {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 46rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .about-text {
+      max-width: 46rem;
+      color: #3a352e;
+    }
+
+    .about-text p + p {
+      margin-top: 1rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 2.25rem;
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    }
+
+    .feature-list li {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+    }
+
+    .feature-list li::before {
+      content: "\266A";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .cards {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .card .meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .section-note {
+      margin-top: 2.25rem;
+      color: var(--muted);
+      max-width: 46rem;
+    }
+
+    .lecturer-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avatar {
+      width: 3.5rem;
+      height: 3.5rem;
+      flex: none;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.4rem;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card address {
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .contact-card a {
+      font-weight: 600;
+    }
+
+    .contact-note {
+      margin-top: 2.25rem;
+      max-width: 46rem;
+      background: var(--accent-soft);
+      border: 1px solid #f0cdc7;
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      color: #4a2320;
+    }
+
+    .contact-note strong {
+      color: var(--accent-dark);
+    }
+
+    .site-footer {
+      background: var(--ink);
+      color: var(--on-dark-muted);
+      padding-block: 2rem;
+      font-size: 0.92rem;
+    }
+
+    .site-footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .site-footer a {
+      color: var(--on-dark);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <header class="site-header" id="nahore">
+  <a class="skip-link" href="#obsah">Přejít k obsahu</a>
+
+  <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#nahore">Hudební<span>Institut</span></a>
+      <a class="brand" href="#uvod" aria-label="Hudební Institut — zpět na úvod">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="30" fill="#b3261e"/>
+          <path d="M27 45V21l17-4v22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="22" cy="45" r="5.5" fill="#fff"/>
+          <circle cx="39" cy="41" r="5.5" fill="#fff"/>
+        </svg>
+        <span>Hudební <strong>Institut</strong></span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label class="nav-toggle-label" for="nav-toggle">
+        <span class="visually-hidden">Otevřít nebo zavřít menu</span>
+        <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </label>
       <nav class="main-nav" aria-label="Hlavní navigace">
-        <a href="#o-nas">O nás</a>
-        <a href="#kurzy">Kurzy</a>
-        <a href="#akce">Workshopy &amp; koncerty</a>
-        <a href="#kontakt">Kontakt</a>
+        <ul class="nav-list">
+          <li><a href="#uvod">Úvod</a></li>
+          <li><a href="#o-institutu">O institutu</a></li>
+          <li><a href="#kurzy">Kurzy</a></li>
+          <li><a href="#lektori">Lektoři</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="obsah">
 
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <p class="hero-kicker">Olomouc · Sokolská 551/48</p>
-        <h1 id="hero-title">Škola zpěvu, klavíru, kytary, baskytary a&nbsp;bicích nástrojů</h1>
-        <p class="hero-lead">Individuální kurzy pro začátečníky i pokročilé. Moderní hudba, praktický přístup a zkušení lektoři z řad aktivních hudebníků.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#kurzy">Prohlédnout kurzy</a>
-          <a class="btn btn-ghost" href="#kontakt">Napsat nám</a>
+    <section class="hero" id="uvod" aria-labelledby="uvod-title">
+      <div class="container hero-inner">
+        <div>
+          <p class="hero-kicker">Olomouc · Sokolská 551/48 · vedle Jazz Tibet Clubu</p>
+          <h1 id="uvod-title">Hudební Institut</h1>
+          <p class="hero-lead">Škola zpěvu, klavíru, kytary, baskytary a bicích nástrojů. Nový rozměr moderního hudebního vzdělávání — bez věkového omezení, individuální přístup, od jazzové hudby až po rock, metal, R&rsquo;n&rsquo;B či muzikál.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#kurzy">Prohlédnout kurzy</a>
+            <a class="btn btn-outline" href="mailto:info@hudebniinstitut.cz">Napište nám</a>
+          </div>
         </div>
+        <figure class="hero-figure">
+          <img src="https://placehold.co/960x720/262019/f7f2ea?text=Hudebn%C3%AD+Institut+Olomouc" alt="Placeholder obrázku: prostory Hudebního institutu v Olomouci (původní fotografie jsou na webu hudebniinstitut.cz)" width="960" height="720" decoding="async">
+          <figcaption>Sídlo institutu: Sokolská 551/48, přízemí vedle Jazz Tibet Clubu, 779 00 Olomouc.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section" id="o-nas" aria-labelledby="o-nas-title">
-      <div class="container narrow">
-        <h2 id="o-nas-title">O nás</h2>
-        <p>Hudební Institut je škola moderní hudby v centru Olomouce. Vyučujeme zpěv, klavír, kytaru, baskytaru a bicí nástroje — vždy individuálně, podle vašich cílů a hudebního vkusu.</p>
-        <p>Dlouhodobě pořádáme workshopy špičkových hudebníků a odborníků a pravidelné koncerty žáků, kde si každý vyzkouší, jaké to je stát na pódiu.</p>
+    <section class="section" id="o-institutu" aria-labelledby="o-institutu-title">
+      <div class="container">
+        <h2 id="o-institutu-title">O institutu</h2>
+        <div class="about-text">
+          <p><strong>Hudební Institut je škola moderní hudby v centru Olomouce. Projekt vznikl za podpory města Olomouce.</strong></p>
+          <p>Záměrem projektu je vznik takové hudební instituce, která by plně uspokojovala požadavky současné silné mládežnické základny na území města Olomouce, přičemž náplň a forma výuky není chápána jako konkurence k základním uměleckým školám, ale jako jejich specifická nástavba v rámci vybraných oblastí moderní hudební kultury.</p>
+          <p>Záměrem zakládajících členů (Adam B. Sychrow, Filip Tailor) je vytvoření komplexního hudebního institutu, jehož primárním cílem je moderní hudební vzdělávání převážně mládeže, studentů a dětí staršího školního věku — v zájmu zvyšování úrovně moderně-hudební gramotnosti mladých lidí a za účelem uspokojení vysoké poptávky po profesionálním a fundovaném hudebním vzdělání v moderních hudebních odvětvích a žánrech.</p>
+          <p>Cílem projektu je poskytovat fundované, odborné, ale přitom snadno dostupné moderní hudební vzdělávání v jakékoliv žádané žánrové platformě — od jazzové hudby až po specifické a náročné pěvecké a herní techniky moderních hudebních žánrů (rock, hip hop, metal, R&rsquo;n&rsquo;B, soul aj.).</p>
+          <p>Cílovou skupinou jsou převážně děti staršího školního věku a vysokoškolští studenti. Cílovým výstupem jsou kromě příležitostných vystoupení především koncerty našich mladých hudebníků a zpěváků v blízkém Jazz Tibet Clubu na konci pololetí — „naostro" před náročnými diváky proslulého hudebního klubu.</p>
+        </div>
+        <ul class="feature-list">
+          <li>Bez věkového omezení</li>
+          <li>Pro začátečníky i pokročilé</li>
+          <li>Možnost rozvoje vlastní tvorby</li>
+          <li>Pop, rock, jazz, metal, r&rsquo;n&rsquo;b, muzikál…</li>
+          <li>Individuální přístup</li>
+          <li>Profesionalita, odbornost</li>
+          <li>Inspirativní prostředí v centru Olomouce</li>
+          <li>Spolupráce s proslulým Jazz Tibet Clubem</li>
+        </ul>
       </div>
     </section>
 
     <section class="section section-alt" id="kurzy" aria-labelledby="kurzy-title">
       <div class="container">
         <h2 id="kurzy-title">Kurzy</h2>
-        <p class="section-lead">Každý kurz je individuální — 45 minut, jednou týdně, v čase podle domluvy.</p>
-        <ul class="course-grid">
-          <li class="course-card">
+        <p class="section-lead">Každý kurz je vždy individuální — jedna hodina trvá 45 minut, 1× týdně, v čase podle domluvy.</p>
+        <div class="cards">
+          <article class="card">
             <h3>Moderní zpěv</h3>
-            <p>Technika, dech, intonace a práce s mikrofonem. Pop, rock, jazz i muzikál.</p>
-          </li>
-          <li class="course-card">
+            <p class="meta">Lektoři: Adam B. Sychrow, Eva Gadhof</p>
+            <p>Rozvoj hudebního nadání k vlastní tvorbě a/nebo k vyzkoušení si vlastních možností. Obohacení hudebního přehledu o melodii a technikách zpěvu různých národů včetně lidových písní z Čech a Moravy.</p>
+          </article>
+          <article class="card">
             <h3>Klavír</h3>
-            <p>Od prvních tónů po doprovod vlastních písní. Klasika i moderní žánry.</p>
-          </li>
-          <li class="course-card">
+            <p class="meta">Lektoři: Mgr. Filip Tailor, Ph.D., Lukáš Pecháček</p>
+            <p>Kurz klavírní hry, zaměřený podle konkrétního požadavku na improvizaci, doprovod populární písně či jazzovou improvizaci.</p>
+          </article>
+          <article class="card">
             <h3>Jazzová klavírní improvizace</h3>
-            <p>Akordy, stupnice a svoboda při hře — pro pianisty, kteří chtějí hrát od ucha.</p>
-          </li>
-          <li class="course-card">
+            <p class="meta">Součást klavírního studia</p>
+            <p>Rozvíjí přehled a orientaci od nejširších hudebních aspektů až po konkrétní improvizační klavírní figurace — vytváření a aplikaci vlastních postupů. Vede žáky k osvojení vyšší úrovně klavírní hry.</p>
+          </article>
+          <article class="card">
             <h3>Kytara</h3>
-            <p>Akustická i elektrická. Akordy, rytmus, sóla a doprovod písní.</p>
-          </li>
-          <li class="course-card">
+            <p class="meta">Lektoři: Phil May Grey, Mgr. Lukáš Mareček, Tomáš Višinka</p>
+            <p>Žánrově od popu, jazzu, rocku, funku a RnB až po metal. Výuka akordů a teorie, kytarové licky a stupnice, techniky pravé i levé ruky, sluchová cvičení, na míru tvořené podkladové songy, cover songy, cvičení improvizace s živým doprovodným nástrojem, příprava na nahrávání a nahrávání.</p>
+          </article>
+          <article class="card">
             <h3>Baskytara</h3>
-            <p>Základ kapely: groove, rytmus a souhra s bicími. Rock, pop, funk i jazz.</p>
-          </li>
-          <li class="course-card">
+            <p class="meta">Lektor: Mgr. Lukáš Mareček</p>
+            <p>Individuální kurz hry na baskytaru — každá hodina trvá 45 minut, 1× týdně.</p>
+          </article>
+          <article class="card">
             <h3>Bicí nástroje</h3>
-            <p>Individuální výuka na vlastní soupravu. BE FLEXIBLE: rock, pop, latin, jazz, metal, reggae, world music. Skupinová souhra a africké bubnování.</p>
-          </li>
-        </ul>
-        <p class="section-note">Díky ostatním oddělením institutu má každý žák možnost spolupráce na vlastních projektech s ostatními studenty.</p>
+            <p class="meta">Lektor: Martin „Svobey" Svoboda</p>
+            <p>Základem dobrého bubeníka je vůborná technika, žánrová nezávislost a profesionální přístup jak k samotnému cvičení, tak k hudebnímu výkonu při koncertech. BE FLEXIBLE: rock, pop, latin, jazz, metal, reggae, world music; souhra ve skupině, africké bubnování. Třída je vybavena soupravou SONOR 2000 s činely Paiste 2002 a Sabian Pro, africkými bubny djembe, cajonem a dalšími perkusiemi, sluchátky, metronomem, mixpultem Mackie Pro 12FX a počítačem HP ProBook.</p>
+          </article>
+          <article class="card">
+            <h3>Kompozice / aranže</h3>
+            <p class="meta">Lektoři: Mgr. Filip Tailor, Ph.D., Mgr. Lukáš Mareček, Martin Svoboda</p>
+            <p>Pro hudebně pokročilé žáky, kteří mají zájem stát se autory či aranžéry v rámci moderní hudební produkce. Cílem je všestranně vzdělaný hudebník schopný produkovat úpravy pro různé typy hudebních ensemblů, sborů i sólových nástrojů. Kurz je koncipován jako maximálně flexibilní a přizpůsobitelný konkrétní představě žáka.</p>
+          </article>
+        </div>
+        <p class="section-note">Díky ostatním oddělením institutu (studio zpěvu, klavíru, baskytary a kytary) má každý žák možnost spolupráce na vlastních projektech s ostatními studenty. Součástí výuky jsou organizované koncerty Hudebního institutu v profesionálním prostředí hudebních klubů, jako je Jazz Tibet Club nebo Bounty Rock Café.</p>
       </div>
     </section>
 
-    <section class="section" id="akce" aria-labelledby="akce-title">
-      <div class="container narrow">
-        <h2 id="akce-title">Workshopy &amp; koncerty</h2>
-        <p>Kromě pravidelných kurzů pořádáme tematické workshopy — například „Hudebník ve studiu“ nebo „Zvuk a jak na něj“ — vedené zkušenými lektory a studiovými odborníky.</p>
-        <p>Pravidelně zveme na koncerty žáků a lektorů, kde si každý může vyzkoušet živé vystoupení před publikem.</p>
+    <section class="section" id="lektori" aria-labelledby="lektori-title">
+      <div class="container">
+        <h2 id="lektori-title">Lektoři</h2>
+        <p class="section-lead">Naši lektoři jsou profesionální hudebníci — Adam B. Sychrow (vokální studio), Filip Tailor (kompoziční a aranžérské studio, klavírní studio), Daily Wood (kytarové studio) a Lukáš Mareček (baskytarové studio). Za klavír usedají také známé tváře olomoucké jazzové scény — Richard Mlynář, Lukáš Mareček, Jakub Knápek, Roman Mlynář, Filip Tailor, Tomáš Vyšinka.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="lecturer-head">
+              <span class="avatar" aria-hidden="true">AS</span>
+              <h3>Adam B. Sychrow</h3>
+            </div>
+            <p class="meta">Vokální studio — zpěv</p>
+            <p>Předseda Rady lektorů Hudebního institutu.</p>
+          </article>
+          <article class="card">
+            <div class="lecturer-head">
+              <span class="avatar" aria-hidden="true">FT</span>
+              <h3>Mgr. Filip Tailor, Ph.D.</h3>
+            </div>
+            <p class="meta">Klavírní studio · kompozice/aranže</p>
+            <p>Místopředseda Rady lektorů Hudebního institutu.</p>
+          </article>
+          <article class="card">
+            <div class="lecturer-head">
+              <span class="avatar" aria-hidden="true">LP</span>
+              <h3>Lukáš Pecháček</h3>
+            </div>
+            <p class="meta">Klavír · kompozice/aranže</p>
+            <p>Výuka klavírní hry a kompozice.</p>
+          </article>
+          <article class="card">
+            <div class="lecturer-head">
+              <span class="avatar" aria-hidden="true">LM</span>
+              <h3>Mgr. Lukáš Mareček</h3>
+            </div>
+            <p class="meta">Baskytarové studio</p>
+            <p>Individuální výuka hry na baskytaru.</p>
+          </article>
+          <article class="card">
+            <div class="lecturer-head">
+              <span class="avatar" aria-hidden="true">PG</span>
+              <h3>Phil May Grey (Daily Wood)</h3>
+            </div>
+            <p class="meta">Kytarové studio</p>
+            <p>Moderní hra na kytaru, produkce a aranže.</p>
+          </article>
+          <article class="card">
+            <div class="lecturer-head">
+              <span class="avatar" aria-hidden="true">MS</span>
+              <h3>Martin „Svobey" Svoboda</h3>
+            </div>
+            <p class="meta">Bicí nástroje</p>
+            <p>Individuální výuka hry na bicí nástroje.</p>
+          </article>
+          <article class="card">
+            <div class="lecturer-head">
+              <span class="avatar" aria-hidden="true">EG</span>
+              <h3>Eva Gadhof</h3>
+            </div>
+            <p class="meta">Vokální studio — zpěv</p>
+            <p>„Hlasivky jsou samy o sobě magickým nástrojem."</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section section-alt" id="kontakt" aria-labelledby="kontakt-title">
-      <div class="container narrow">
+      <div class="container">
         <h2 id="kontakt-title">Kontakt</h2>
-        <address class="contact-block">
-          <p><strong>Hudební Institut, z. s.</strong></p>
-          <p>Sokolská 551/48 (přízemí vedle Jazz Tibet Clubu)<br>
-          779 00 Olomouc</p>
-          <p>IČO: 22767576</p>
-          <p><a href="mailto:info@hudebniinstitut.cz">info@hudebniinstitut.cz</a><br>
-          <a href="https://www.facebook.com/hudebni.institut" rel="noopener">facebook.com/hudebni.institut</a></p>
-        </address>
+        <p class="section-lead">Najdete nás v přízemí vedle Jazz Tibet Clubu v centru Olomouce.</p>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>Sídlo</h3>
+            <address>
+              Hudební Institut, z. s.<br>
+              Sokolská 551/48 (přízemí vedle Jazz Tibet Clubu)<br>
+              779 00 Olomouc
+            </address>
+            <p>IČO: 22767576</p>
+            <p><a href="mailto:info@hudebniinstitut.cz">info@hudebniinstitut.cz</a></p>
+            <p><a href="https://www.facebook.com/hudebni.institut" rel="noopener">facebook.com/hudebni.institut</a></p>
+          </article>
+          <article class="contact-card">
+            <h3>Adam B. Sychrow</h3>
+            <p class="meta">Předseda Rady lektorů HI · vokální studio — zpěv</p>
+            <p>tel.: <a href="tel:+420774697672">+420 774 697 672</a><br>
+            <a href="mailto:adam@hudebniinstitut.cz">adam@hudebniinstitut.cz</a></p>
+          </article>
+          <article class="contact-card">
+            <h3>Mgr. Filip Tailor, Ph.D.</h3>
+            <p class="meta">Místopředseda Rady lektorů HI</p>
+            <p>tel.: <a href="tel:+420777679625">+420 777 679 625</a><br>
+            <a href="mailto:filip@hudebniinstitut.cz">filip@hudebniinstitut.cz</a></p>
+          </article>
+          <article class="contact-card">
+            <h3>Lukáš Pecháček</h3>
+            <p class="meta">Klavírní studio · kompozice/aranže</p>
+            <p>tel.: <a href="tel:+420721513198">+420 721 513 198</a><br>
+            <a href="mailto:klavir@hudebniinstitut.cz">klavir@hudebniinstitut.cz</a></p>
+          </article>
+        </div>
+        <p class="contact-note"><strong>Přihláška do kurzu:</strong> v případě zájmu o studium některého z nabízených oborů prosím kontaktujte přímo hlavního lektora příslušného studia (viz výše), nebo napište na <a href="mailto:info@hudebniinstitut.cz">info@hudebniinstitut.cz</a>.</p>
       </div>
     </section>
 
@@ -103,8 +781,8 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; Hudební Institut, z. s. · Olomouc</p>
-      <a href="#nahore">Zpět nahoru</a>
+      <p>© Hudební Institut, z. s. · Sokolská 551/48, 779 00 Olomouc · IČO 22767576</p>
+      <a href="#uvod">Zpět nahoru ↑</a>
     </div>
   </footer>
 
